@@ -31,7 +31,7 @@ class Fetcher:
         Returns:
             str: formatted URL for an API call
         """
-        return API_URL % (self.ticker, self.start, self.end, self.interval, event)
+        pass
 
     def _get(self, event: str, as_dataframe=True) -> Union[pd.DataFrame, dict]:
         """Private helper function to build URL and make API request to grab data
@@ -46,30 +46,16 @@ class Fetcher:
         Returns:
             Union[pd.DataFrame, dict]: data from yahoo finance API call
         """
-        if self.interval not in DATE_INTERVALS:
-            raise ValueError(
-                f"Incorrect interval: valid intervals are {', '.join(DATE_INTERVALS)}"
-            )
-
-        url = self.create_url(event)
-        # yahoo finance rejects our API request without an empty user agent
-        data = requests.get(url, headers={"User-agent": ""})
-        content = StringIO(data.content.decode("utf-8"))
-
-        dataframe = pd.read_csv(content, sep=",")
-        if as_dataframe:
-            return dataframe
-
-        return dataframe.to_json()
+        pass
 
     def get_historical(self, as_dataframe=True):
         """Returns a list of historical price data from Yahoo Finance"""
-        return self._get("history", as_dataframe=as_dataframe)
+        pass
 
     def get_dividends(self, as_dataframe=True):
         """Returns a list of historical dividends data from Yahoo Finance"""
-        return self._get("div", as_dataframe=as_dataframe)
+        pass
 
     def get_splits(self, as_dataframe=True):
         """Returns a list of historical stock splits from Yahoo Finance"""
-        return self._get("split", as_dataframe=as_dataframe)
+        pass
